@@ -1,0 +1,1497 @@
+@charset "utf-8";
+
+/* =========================================================
+   Fonts
+   ========================================================= */
+@font-face {
+    font-family: "General Sans";
+    src: url("../fonts/GeneralSans-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================================================
+   Design Tokens
+   ========================================================= */
+:root {
+    --bg: #161616;
+    --panel: #1d1d1d;
+    --panel-dark: #111;
+    --text: #ececec;
+    --muted: #999;
+    --subtle: #777;
+    --border: #333;
+    --border-light: #444;
+    --accent: #991919;
+    --accent-hover: #c62828;
+    --page-x: 60px;
+    --header-y: 40px;
+}
+
+/* =========================================================
+   Reset / Base
+   ========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+h1,
+h2,
+.title,
+.archive-title h1,
+.project-hero h1,
+.photobook-title h1,
+.poster-title h1,
+.about-hero h1,
+.creator-info h2,
+.contact-hero h1 {
+    font-family: "General Sans", Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+/* =========================================================
+   Global Effects
+   ========================================================= */
+.noise {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+}
+
+.cursor {
+    position: fixed;
+    z-index: 9999;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+}
+
+.cursor.enter {
+    width: 70px;
+    height: 70px;
+    border: 0;
+    background: var(--accent);
+    mix-blend-mode: difference;
+}
+
+.cursor.enter::after {
+    content: "ENTER";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transform: translate(-50%, -50%);
+}
+
+.page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    background: var(--accent);
+    transform: translateY(100%);
+    transition: transform 0.8s ease;
+}
+
+.page-transition.active {
+    transform: translateY(0);
+}
+
+/* =========================================================
+   Header / Navigation
+   ========================================================= */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--header-y) var(--page-x);
+}
+
+.logo {
+    flex-shrink: 0;
+}
+
+.logo a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.logo img {
+    width: 60px;
+    height: auto;
+}
+
+nav {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 40px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    color: #fff;
+}
+
+/* =========================================================
+   Intro / Loader
+   ========================================================= */
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel-dark);
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.intro-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.esc-hint {
+    width: 100%;
+    margin-bottom: 8px;
+    color: #fff;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    text-align: center;
+}
+
+.esc-hint p,
+.esc-hint span {
+    text-align: center;
+}
+
+.esc-hint span {
+    display: block;
+    margin-top: 4px;
+}
+
+.esc-key-real {
+    width: 180px;
+    cursor: pointer;
+    filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.6));
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.esc-key-real:hover {
+    transform: translateY(8px) scale(0.97);
+    filter: brightness(0.9) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.6));
+}
+
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel-dark);
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    width: min(420px, calc(100vw - 48px));
+    font-family: "IBM Plex Mono", monospace;
+}
+
+.loader-label {
+    margin-bottom: 30px;
+    color: var(--subtle);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.loader h2 {
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.loading-bar {
+    width: 100%;
+    height: 1px;
+    overflow: hidden;
+    background: var(--border);
+}
+
+.loading-bar span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.loader-percent {
+    margin-top: 18px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* =========================================================
+   Home
+   ========================================================= */
+.hero {
+    position: relative;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.light {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(153, 25, 25, 0.18), transparent 65%);
+    filter: blur(30px);
+    animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50% { opacity: 0.75; transform: scale(1.15); }
+}
+
+.small {
+    color: var(--subtle);
+    font-family: "IBM Plex Mono", monospace;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    margin-top: 20px;
+    font-size: clamp(88px, 10vw, 150px);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+}
+
+.hero h2 {
+    min-height: 32px;
+    margin-top: 20px;
+    color: #bbb;
+    font-family: Inter, Arial, sans-serif;
+    font-size: clamp(20px, 2vw, 30px);
+    font-weight: 300;
+    letter-spacing: 0;
+}
+
+.search-box {
+    display: flex;
+    margin-top: 60px;
+}
+
+.search-box input {
+    width: 350px;
+    padding: 18px;
+    border: 1px solid var(--border-light);
+    outline: 0;
+    background: transparent;
+    color: #fff;
+}
+
+.search-box button {
+    padding: 18px 35px;
+    border: 0;
+    background: #8e1616;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.search-box button:hover {
+    background: var(--accent-hover);
+}
+
+.scroll {
+    position: absolute;
+    bottom: 40px;
+    color: var(--subtle);
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+/* =========================================================
+   Shared Page Heading
+   ========================================================= */
+.archive-page,
+.project-page,
+.photobook-page,
+.poster-page,
+.about-page,
+.contact-page {
+    min-height: 100vh;
+    padding: 150px var(--page-x) 80px;
+}
+
+.archive-title,
+.photobook-title,
+.poster-title {
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+}
+
+.archive-title p,
+.photobook-title p,
+.poster-title p,
+.about-hero > p,
+.contact-hero > p,
+.about-label,
+.file-label {
+    color: var(--subtle);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.archive-title h1,
+.photobook-title h1,
+.poster-title h1 {
+    margin-top: 20px;
+    font-size: clamp(56px, 7vw, 90px);
+}
+
+/* =========================================================
+   Archive
+   ========================================================= */
+.archive-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 40px 0 70px;
+}
+
+.archive-filter button {
+    padding: 10px 18px;
+    border: 1px solid var(--border-light);
+    background: transparent;
+    color: var(--muted);
+    font-family: "IBM Plex Mono", monospace;
+    cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.archive-filter button:hover,
+.archive-filter button.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+}
+
+.archive-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+    gap: 70px;
+    align-items: start;
+}
+
+.archive-list {
+    border-top: 1px solid var(--border);
+}
+
+.archive-item {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr) 190px;
+    gap: 30px;
+    align-items: center;
+    padding: 34px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    transition: padding-left 0.35s ease, color 0.35s ease;
+}
+
+.archive-item:hover {
+    padding-left: 20px;
+    color: #fff;
+}
+
+.archive-item span,
+.archive-item p {
+    color: var(--subtle);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+}
+
+.archive-item h2 {
+    font-size: clamp(25px, 2.5vw, 34px);
+}
+
+.archive-item.hide {
+    display: none;
+}
+
+.archive-preview {
+    position: sticky;
+    top: 150px;
+    display: block;
+    width: 100%;
+    height: 520px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.archive-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.78;
+    filter: grayscale(100%) contrast(1.1);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.archive-preview img.change {
+    opacity: 0;
+    transform: scale(1.04);
+}
+
+/* =========================================================
+   Project / Memory
+   ========================================================= */
+.project-hero {
+    display: flex;
+    min-height: 70vh;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.file-label {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+.project-hero h1 {
+    max-width: 1000px;
+    font-size: clamp(52px, 7vw, 90px);
+}
+
+.project-subtitle {
+    max-width: 700px;
+    margin-top: 20px;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.project-cover {
+    height: 80vh;
+    margin-top: 80px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.project-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    filter: grayscale(100%) contrast(1.1);
+}
+
+.project-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.8fr);
+    gap: 100px;
+    padding: 100px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.project-text p {
+    color: #e5e5e5;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.project-info {
+    border-top: 1px solid var(--border);
+    font-family: "IBM Plex Mono", monospace;
+}
+
+.project-info p {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    color: #aaa;
+}
+
+.project-info span {
+    color: var(--subtle);
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 80px 0;
+}
+
+.project-gallery img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    opacity: 0.8;
+    filter: grayscale(100%);
+    transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.project-gallery img:hover {
+    opacity: 1;
+    filter: grayscale(0);
+}
+
+.memory-note {
+    padding: 120px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.memory-note p {
+    max-width: 900px;
+    color: #ddd;
+    font-size: 26px;
+    line-height: 1.4;
+}
+
+.esc-next {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 70px;
+    font-family: "IBM Plex Mono", monospace;
+}
+
+.esc-next p {
+    color: var(--subtle);
+    letter-spacing: 2px;
+}
+
+.esc-btn {
+    padding: 18px 36px;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: "IBM Plex Mono", monospace;
+    cursor: pointer;
+}
+
+/* =========================================================
+   Poster / Coverflow
+   Supports both old photobook classes and new poster classes.
+   ========================================================= */
+.photobook-page,
+.poster-page {
+    padding-top: 130px;
+    padding-bottom: 60px;
+    overflow: hidden;
+}
+
+.photobook-title,
+.poster-title {
+    padding-bottom: 28px;
+}
+
+.photobook-title h1,
+.poster-title h1 {
+    margin-top: 16px;
+    font-size: clamp(50px, 6vw, 72px);
+}
+
+/* Coverflow 區域 */
+.photobook-container,
+.poster-container {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 520px; /* 原本 68vh，改固定高度減少空白 */
+    margin-top: 30px;
+    margin-bottom: 30px;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel {
+    width: min(100%, 1000px);
+    height: 380px;
+    overflow: visible;
+    perspective: 1400px;
+}
+
+.film {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220px;
+    height: 300px;
+    margin-top: -150px;
+    margin-left: -110px;
+    overflow: hidden;
+    padding: 26px 12px;
+    border: 1px solid #222;
+    background: #050505;
+    backface-visibility: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+}
+
+.frame::before,
+.frame::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    z-index: 3;
+    width: 100%;
+    height: 22px;
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+    background: repeating-linear-gradient(
+        90deg,
+        #050505 0,
+        #050505 8px,
+        #222 8px,
+        #222 18px,
+        #050505 18px,
+        #050505 28px
+    );
+}
+
+.frame::before {
+    top: 6px;
+}
+
+.frame::after {
+    bottom: 6px;
+}
+
+.frame img,
+.photo-area,
+.photo-area img {
+    width: 100%;
+    height: 100%;
+}
+
+.photo-area {
+    position: relative;
+    overflow: hidden;
+}
+
+.frame img,
+.photo-area img {
+    object-fit: cover;
+}
+
+.prev,
+.next {
+    position: absolute;
+    z-index: 999;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--border-light);
+    background: var(--panel-dark);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.prev {
+    left: 90px;
+}
+
+.next {
+    right: 90px;
+}
+
+/* More Memories */
+.photo-archive-link {
+    max-width: 760px;
+    margin: 20px auto 80px; /* 原本 140px，改小 */
+    padding-top: 55px;
+    border-top: 1px solid #333;
+    text-align: center;
+}
+
+.photo-label {
+    margin-bottom: 24px;
+    color: #777;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.photo-archive-link h2 {
+    margin-bottom: 24px;
+    font-family: "General Sans", sans-serif;
+    font-size: 48px;
+}
+
+.photo-archive-link p {
+    margin-bottom: 40px;
+    color: #aaa;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.photo-archive-link a {
+    padding-bottom: 6px;
+    border-bottom: 1px solid #555;
+    color: #fff;
+    font-family: "IBM Plex Mono", monospace;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.photo-archive-link a:hover {
+    border-color: #991919;
+    color: #991919;
+}
+/* =========================================================
+   About
+   ========================================================= */
+.about-hero {
+    display: flex;
+    min-height: 60vh;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.about-hero h1 {
+    max-width: 1100px;
+    margin-top: 30px;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.15;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: minmax(200px, 0.7fr) minmax(0, 1.3fr);
+    gap: 80px;
+    padding: 90px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.about-right p{
+    font-size:22px;
+    line-height:1.9;
+    font-weight:400;
+    color:#c7c7c7;
+
+    max-width:700px;
+
+    letter-spacing:0.01em;
+
+    margin-bottom:32px;
+}
+
+.creator-card {
+    display: grid;
+    grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+    gap: 80px;
+    padding-top: 90px;
+    align-items: start;
+}
+.creator-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+    filter:grayscale(100%);
+    transition:.5s;
+}
+
+.creator-image:hover img{
+    filter:grayscale(0%);
+}
+
+}
+
+.creator-info h2 {
+    margin: 24px 0;
+    font-size: clamp(46px, 5vw, 64px);
+}
+
+.creator-info > p {
+    margin-bottom: 50px;
+    color: #aaa;
+    font-size: 22px;
+}
+
+.creator-info ul {
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.creator-info li {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    color: #aaa;
+    font-family: "IBM Plex Mono", monospace;
+}
+
+.creator-info li span {
+    color: var(--subtle);
+}
+
+/* =========================================================
+   Contact
+   ========================================================= */
+.contact-hero {
+    display: flex;
+    min-height: 20vh;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.contact-hero h1 {
+    margin-top: 24px;
+    font-size: clamp(58px, 8vw, 96px);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 90px;
+    padding-top: 90px;
+}
+
+.contact-left p {
+    max-width: 520px;
+    color: #ddd;
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.5;
+}
+
+.contact-list {
+    border-top: 1px solid var(--border);
+}
+
+.contact-list a,
+.contact-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-family: "IBM Plex Mono", monospace;
+    text-decoration: none;
+    transition: color 0.35s ease, padding-left 0.35s ease;
+}
+
+.contact-list a:hover {
+    padding-left: 20px;
+    color: var(--accent);
+}
+
+.contact-list span {
+    color: var(--subtle);
+}
+
+/* =========================================================
+   Responsive — Tablet / Mobile
+   ========================================================= */
+@media (max-width: 900px) {
+    :root {
+        --page-x: 24px;
+        --header-y: 28px;
+    }
+
+    .cursor {
+        display: none;
+    }
+
+    header {
+        gap: 20px;
+    }
+
+    .logo img {
+        width: 48px;
+    }
+
+    nav {
+        gap: 16px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: clamp(76px, 22vw, 120px);
+    }
+
+    .search-box {
+        width: min(100%, 440px);
+    }
+
+    .search-box input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .archive-page,
+    .project-page,
+    .photobook-page,
+    .poster-page,
+    .about-page,
+    .contact-page {
+        padding-top: 130px;
+        padding-bottom: 60px;
+    }
+
+    .archive-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .archive-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .archive-preview {
+        position: relative;
+        top: auto;
+        display: block;
+        height: 420px;
+        margin-top: 10px;
+    }
+
+    .project-content,
+    .about-content,
+    .creator-card,
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .project-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .project-gallery img {
+        height: 420px;
+    }
+
+    .file-label {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .photobook-container,
+    .poster-container {
+        height: 62vh;
+    }
+
+    .carousel {
+        width: 100%;
+        height: 360px;
+        overflow: hidden;
+        perspective: 1200px;
+    }
+
+    .prev { left: 16px; }
+    .next { right: 16px; }
+
+    .creator-image {
+        width: min(100%, 420px);
+        height: 520px;
+    }
+
+    .creator-info li,
+    .contact-list a,
+    .contact-list div {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 640px) {
+    header {
+        align-items: flex-start;
+    }
+
+    nav {
+        max-width: calc(100vw - 100px);
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px 14px;
+    }
+
+    .small {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero h2 {
+        padding: 0 24px;
+        text-align: center;
+    }
+
+    .search-box {
+        width: calc(100% - 48px);
+    }
+
+    .search-box button {
+        padding-inline: 22px;
+    }
+
+    .archive-preview {
+        height: 320px;
+    }
+
+    .project-cover {
+        height: 58vh;
+    }
+
+    .project-info p,
+    .esc-next {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .frame {
+        width: 190px;
+        height: 265px;
+        margin-top: -132.5px;
+        margin-left: -95px;
+        padding: 24px 10px;
+    }
+
+    .creator-image {
+        height: 460px;
+    }
+}
+
+/* ---------- Poster Project Layout ---------- */
+
+.project-poster-layout{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:minmax(320px, .9fr) minmax(420px, 1.1fr);
+    gap:clamp(50px, 7vw, 120px);
+    align-items:center;
+    padding:150px 60px 80px;
+}
+
+.project-poster-image{
+    position:relative;
+    width:100%;
+    max-width:520px;
+    justify-self:center;
+}
+
+.project-file-number,
+.project-label,
+.project-status,
+.project-info,
+.project-navigation{
+    font-family:"IBM Plex Mono", monospace;
+}
+
+.project-file-number{
+    margin-bottom:16px;
+    color:#777;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.project-poster-image img{
+    display:block;
+    width:100%;
+    max-height:72vh;
+    object-fit:contain;
+    border:1px solid var(--border, #333);
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+}
+
+.project-poster-details{
+    display:flex;
+    min-height:70vh;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.project-status{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--border, #333);
+    color:#777;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.project-status span:last-child{
+    color:#991919;
+}
+
+.project-heading{
+    padding:60px 0;
+}
+
+.project-label{
+    margin-bottom:24px;
+    color:#777;
+    font-size:12px;
+    letter-spacing:4px;
+}
+
+.project-heading h1{
+    max-width:760px;
+    font-size:clamp(54px, 6vw, 92px);
+    line-height:.95;
+}
+
+.project-description{
+    max-width:620px;
+    margin-top:36px;
+    color:#bdbdbd;
+    font-size:20px;
+    line-height:1.8;
+}
+
+.project-info{
+    border-top:1px solid var(--border, #333);
+}
+
+.project-info p{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:30px;
+    padding:18px 0;
+    border-bottom:1px solid var(--border, #333);
+    color:#ddd;
+    font-size:13px;
+}
+
+.project-info span{
+    color:#777;
+}
+
+.project-navigation{
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+    padding-top:40px;
+}
+
+.project-navigation a{
+    color:#aaa;
+    font-size:12px;
+    letter-spacing:1px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.project-navigation a:hover{
+    color:#991919;
+}
+
+/* ---------- Poster Project Mobile ---------- */
+
+@media(max-width:900px){
+
+    .project-poster-layout{
+        grid-template-columns:1fr;
+        gap:80px;
+        padding:130px 24px 60px;
+    }
+
+    .project-poster-image{
+        max-width:700px;
+    }
+
+    .project-poster-image img{
+        max-height:none;
+    }
+
+    .project-poster-details{
+        min-height:auto;
+    }
+
+    .project-heading{
+        padding:50px 0;
+    }
+
+    .project-description{
+        font-size:17px;
+    }
+
+    .project-info p{
+        grid-template-columns:110px 1fr;
+    }
+
+    .project-navigation{
+        flex-direction:column;
+    }
+}
+.project-poster-image img{
+    display:block;
+    width:100%;
+    max-height:88vh;
+    object-fit:contain;
+
+    border:none;
+
+    box-shadow:none;
+}
+.project-heading h1{
+    max-width:720px;
+    font-size:clamp(40px, 4vw, 60px);
+    line-height:1.05;
+    letter-spacing:-0.03em;
+    font-family:"General Sans", sans-serif;
+    font-weight:700;
+}
+.project-description{
+    max-width:600px;
+
+    font-size:14px;
+    line-height:2;
+
+    font-weight:600;
+
+    color:#b8b8b8;
+
+    letter-spacing:.02em;
+
+    margin-top:30px;
+}
+
+.brand-strategy {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "concept slogan ."
+    "value vision audience";
+  column-gap: 70px;
+  row-gap: 40px;
+
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 50px 42px;
+
+}
+
+.brand-concept {
+  grid-area: concept;
+}
+
+.brand-slogan {
+  grid-area: slogan;
+}
+
+.core-value {
+  grid-area: value;
+}
+
+.brand-vision {
+  grid-area: vision;
+}
+
+.target-audience {
+  grid-area: audience;
+}
+
+.strategy-item h2 {
+  margin: 0 0 10px;
+  color: #ffbf37;
+
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.strategy-item h3 {
+  margin: 0;
+
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.strategy-item p,
+.strategy-item li {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.strategy-item p {
+  margin: 0;
+}
+
+.strategy-item ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.strategy-item li + li {
+  margin-top: 3px;
+}
+
+.strategy-item strong {
+  font-weight: 700;
+}
+
+.logo-system{
+    display: flex;
+    gap: 20px;          /* 中間間距，可改 10、20、30px */
+    width: 100%;
+    padding: 0 20px;    /* 左右也留一點空間，可刪除 */
+   
+}
+
+.logo-system img{
+    width: calc(50% - 10px); /* gap 的一半 */
+    height: auto;
+    display: block;
+    border-radius: 8px;      /* 可有可無，讓圖片更精緻 */
+}
+
+.magnifier-container{
+    position:relative;
+    display:inline-block;
+    overflow:hidden;
+}
+
+.magnifier-container img{
+    display:block;
+    width:100%;
+    height:auto;
+}
+
+.magnifier{
+    position:absolute;
+    width:220px;
+    height:220px;
+
+    border:2px solid #fff;
+    border-radius:50%;
+
+    pointer-events:none;
+    display:none;
+
+    background-repeat:no-repeat;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+}.snack-project{
+    width:100%;
+    max-width:1800px;
+    margin:0 auto;
+    padding:100px 40px;
+}
+
+.main-image{
+    margin-bottom:20px;
+}
+
+.main-image img{
+    width:100%;
+    display:block;
+    border-radius:12px;
+}
+
+.bottom-images{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.bottom-images img{
+    width:100%;
+    display:block;
+    border-radius:12px;
+}
+@media (max-width:900px){
+
+    .snack-project{
+        padding:60px 24px;
+    }
+
+    .bottom-images{
+        grid-template-columns:1fr;
+    }
+
+}
