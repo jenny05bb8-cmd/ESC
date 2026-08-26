@@ -1499,3 +1499,34 @@ nav a[aria-current="page"] {
         width: 100%;
     }
 }
+/* 1. 確保卡片與文字允許正常寬度與斷字 */
+.strategy-item {
+    width: 100%;
+    min-width: 0;           /* 防止 Grid 內部元素溢出 */
+    word-break: break-word; /* 防止長英文單字爆出容器 */
+    overflow-wrap: break-word;
+}
+
+.strategy-item h2,
+.strategy-item h3,
+.strategy-item p {
+    writing-mode: horizontal-tb; /* 強制橫排，避免被繼承為直排 */
+    white-space: normal;         /* 允許自然換行 */
+}
+
+.strategy-item h3 {
+    font-size: clamp(14px, 4vw, 18px); /* 讓英文字體在小螢幕自動縮小 */
+    word-break: break-word;
+    hyphens: auto;                      /* 支援長單字加連字號換行 */
+}
+
+/* 2. 手機版強制單欄垂直排列 */
+@media (max-width: 900px) {
+    .brand-strategy {
+        display: flex !important;       /* 直接切換為 Flex 最保險 */
+        flex-direction: column !important;
+        gap: 40px !important;
+        padding: 40px 24px !important;
+        width: 100% !important;
+    }
+}
